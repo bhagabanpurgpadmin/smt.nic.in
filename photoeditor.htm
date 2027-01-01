@@ -500,10 +500,7 @@
         <div class="prog-bar"><div class="prog-fill anim-shimmer" id="progFill"></div></div>
       </div>
       <button class="btn brand-grad" id="btnPdf" disabled style="width:100%;padding:10px;font-weight:700;">Download PDF</button>
-      <div class="row-2">
-        <button class="btn" id="btnPrint" disabled>Print</button>
-        <button class="btn" id="btnSaveHtml">Save HTML</button>
-      </div>
+      <button class="btn" id="btnPrint" disabled style="width:100%;">Print</button>
     </div>
   </aside>
 
@@ -1910,10 +1907,6 @@
 
   document.getElementById('btnPdf').onclick=exportPdf;
   document.getElementById('btnPrint').onclick=()=>window.print();
-  document.getElementById('btnSaveHtml').onclick=()=>{
-    const blob=new Blob(['<!DOCTYPE html>\n'+document.documentElement.outerHTML],{type:'text/html'});
-    const u=URL.createObjectURL(blob); dlDataUrl(u,'My-Photo-Maker-Tool.html'); setTimeout(()=>URL.revokeObjectURL(u),1000);
-  };
 
   // Drag & drop upload
   const ws=document.getElementById('workspace');
